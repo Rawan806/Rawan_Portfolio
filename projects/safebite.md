@@ -1,62 +1,87 @@
-# SafeBite — AI-Assisted Food Safety System
+# SafeBite — Bilingual AI Food-Label Screening
 
-## Overview
+[← Back to my portfolio](../README.md) · [Source repository](https://github.com/Rawan806/safebite)
 
-SafeBite is a bilingual AI-assisted food-label screening system designed to help children with celiac disease and their parents make safer decisions when checking packaged food products.
+**My role:** End-to-end development during my KACST internship  
+**Stack:** Flutter · Firebase · FastAPI · Python · mDeBERTa · Gemini · Google Cloud Vision OCR · ML Kit
 
-Users can scan a product barcode or upload an image of the package. The system analyzes available product and ingredient information and classifies the result as:
+## Why I built it
 
-- **Safe**
-- **Unsafe**
-- **Needs Verification**
+SafeBite started with a practical problem: **a child with celiac disease may need to understand a packaged-food label without a parent beside them**. I wanted the app to make ingredient information easier to access and understandable in both Arabic and English.
 
-If a product is classified as unsafe, the system can also suggest safer alternatives from the same product category.
+The user scans a **barcode** or takes a **photo of the ingredient label**. SafeBite checks the available evidence, runs the screening pipeline, and returns **Safe**, **Unsafe**, or **Needs Verification**, with product alternatives where applicable.
 
-SafeBite is designed as a decision-support system rather than a medical or regulatory certification tool.
+I developed the mobile application, data workflow, model pipeline, backend, and integration.
 
-## My Contribution
+## From product data to a working pipeline
 
-I own the end-to-end development of SafeBite, covering the mobile application, backend services, product data pipeline, OCR workflow, rule-based ingredient screening, AI fallback logic, evaluation, and system integration.
+### 1. Cleaning and preparing SFDA data
 
-My work includes:
+I processed **22,502 SFDA product records**, standardized ingredients, checked duplicate and invalid entries, and validated GTINs. That work produced **20,656 unique normalized ingredient texts** I could use as training candidates.
 
-- Flutter mobile development and Firebase integration
-- FastAPI backend development
-- Barcode lookup and product-data processing
-- OCR-based ingredient extraction
-- Deterministic gluten-related ingredient screening
-- Gemini-based reasoning for unresolved cases
-- Evaluation of multilingual ingredient classification approaches
-- Product alternative recommendation logic
+The data needed more than a quick cleanup. Arabic and mixed-language ingredient descriptions, repeated records, and inconsistent identifiers affected both product lookup and model inputs.
 
-## Technical Approach
+### 2. Building the ingredient-screening workflow
 
-SafeBite follows a conservative, rule-first pipeline.
+I connected **ML Kit barcode scanning**, SFDA lookup, and **Google Cloud Vision OCR** to a decision pipeline. I built deterministic rules for explicit gluten-related ingredients and used a model/LLM layer for the cases where the text required additional interpretation.
 
-1. The user scans a barcode using ML Kit.
-2. The system attempts to retrieve structured product information.
-3. If product data is unavailable, package images can be processed using OCR.
-4. Google Cloud Vision extracts readable ingredient text.
-5. An OCR quality gate checks whether the extracted evidence is usable.
-6. Deterministic ingredient rules are applied before any LLM reasoning.
-7. Gemini 2.5 Flash is used only when readable evidence remains ambiguous.
-8. The system returns Safe, Unsafe, or Needs Verification.
+The most important design decision was **rules first, model second, fallback when needed**:
 
-Unreadable or insufficient evidence is not guessed; it is explicitly classified as **Needs Verification**.
+```text
+Barcode scan / label photo
+           ↓
+ SFDA lookup / OCR extraction
+           ↓
+ Ingredient text + quality checks
+           ↓
+ Deterministic gluten rules
+           ↓
+     Fine-tuned mDeBERTa
+           ↓
+ Confident result? ── No ──→ Gemini / Needs Verification
+           │
+          Yes
+           ↓
+ Safe / Unsafe / Needs Verification
+           ↓
+  Product alternatives (when relevant)
+```
 
-## Data & Evaluation
+If OCR returns unusable text, the app does not invent an answer. I made **Needs Verification** a real outcome in the product rather than a hidden error state.
 
-- Collected and processed **22K+ SFDA barcode records** for product lookup and enrichment workflows.
-- Prepared a manually labeled benchmark of **80 ingredient cases** across the three decision classes.
-- Evaluated multilingual classification approaches and compared baseline models with LLM-assisted fallback reasoning.
+### 3. Fine-tuning mDeBERTa
 
-## Tech Stack
+I started by comparing multilingual classifiers on **80 manually labeled cases**. Those experiments helped me identify where a straightforward model could struggle, especially with ambiguous labels and warning statements.
 
-**Mobile:** Flutter · Firebase · ML Kit  
-**Backend:** FastAPI · Python  
-**AI / OCR:** Google Cloud Vision · Gemini 2.5 Flash  
-**Data:** SFDA product records · Open Food Facts
+I then curated and reviewed a **583-case pilot dataset**, corrected labeling and input issues, and fine-tuned **mDeBERTa** on ingredient descriptions with warning/allergen context.
 
-## Repository
+| Evaluation | Result |
+| --- | ---: |
+| SFDA product records audited | **22,502** |
+| Unique ingredient texts | **20,656** |
+| Curated pilot cases | **583** |
+| Train / validation / held-out test | **408 / 87 / 88** |
+| Held-out test accuracy | **71.6%** |
+| Macro-F1 | **0.693** |
+| Unsafe-class recall | **91.4%** |
 
-[View repository →](https://github.com/Rawan806/safebite)
+I paid particular attention to **unsafe-class recall** because missing an unsafe ingredient matters in this use case. The same evaluation also showed me where the model still struggled—especially with safe-class examples—which strengthened my decision to keep explicit rules and uncertainty handling in the pipeline.
+
+### 4. Integrating the whole application
+
+I connected the local model and fallback logic through a **FastAPI backend**, with structured responses for product lookup, ingredient decisions, uncertainty handling, and safer-alternative suggestions. On the mobile side, I built bilingual child/parent workflows using **Flutter and Firebase**.
+
+The interesting part wasn't any single model. It was getting **data cleaning, OCR, classification, decision rules, APIs, and the interface** to behave as one workflow.
+
+## What I'd improve next
+
+I'd expand the ambiguous and noisy-label examples, calibrate confidence thresholds with more data, and run more real-package tests across Arabic, English, and mixed-language labels. These were the next engineering priorities after getting the hybrid backend working.
+
+## Tools
+
+**Mobile:** Flutter · Dart · Firebase Auth/Firestore · ML Kit  
+**Backend:** Python · FastAPI · REST APIs  
+**AI/OCR:** mDeBERTa · Gemini · Google Cloud Vision OCR  
+**Data:** SFDA product data · Pandas · GTIN validation · Open Food Facts references
+
+[← Back to featured work](../README.md#featured-work)
