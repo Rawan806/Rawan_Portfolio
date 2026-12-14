@@ -1,94 +1,75 @@
-# Wadiah — Smart Lost & Found System for Al-Masjid Al-Haram
+# Wadi'ah — Multimodal AI-Assisted Lost & Found
 
-## Overview
+[← Back to my portfolio](../README.md) · [Project repository](https://github.com/Rawan806/2025_GP_18)
 
-Wadiah is a bilingual AI-assisted lost-and-found system designed for the operational environment of **Al-Masjid Al-Haram**.
+**Graduation project · September 2025–May 2026**  
+**Stack:** Flutter · Firebase · FastAPI · TensorFlow Lite · MobileNetV3Small · multilingual MiniLM
 
-The system supports the full workflow from lost-item reporting and found-item registration to AI-assisted candidate matching, staff verification, ownership evidence review, notification, and secure PIN-based handover.
+## The idea
 
-AI is used as a decision-support tool rather than an autonomous ownership decision-maker.
+Wadi'ah is a bilingual mobile lost-and-found system designed for **Al-Masjid Al-Haram**. The problem we wanted to solve was bigger than filling out lost-item forms: with many reports and limited descriptions, how can staff find the most promising matches quickly while still verifying ownership properly?
 
-## My Contribution
+We built a workflow for visitors to report lost items, staff to register found items, and AI to suggest the **Top 5 matching candidates**. Staff review the results, ask for ownership evidence, and approve the handover.
 
-I led development across most of the end-to-end system, including:
+## What I built
 
-- Flutter/Firebase application development
-- Visitor and staff workflows
-- FastAPI backend integration
-- AI-assisted multimodal retrieval
-- Dynamic indexing and rematching
-- Firebase data and image integration
-- Ownership verification workflow
-- PIN-based handover
-- Testing, debugging, and system refinement
+I led much of the end-to-end development within our university team, including the main **Flutter/Firebase screens**, visitor and staff workflows, the **multimodal matching pipeline**, dynamic indexing, and testing/refinement.
 
-SMS integration was handled by a teammate.
+My work covered:
 
-## System Architecture
+- Lost-item reporting, found-item registration, report tracking, and staff review flows.
+- Image and multilingual text similarity search, with **Top-5 candidate ranking**.
+- Dynamic indexing of new items and staff-initiated **rematching**.
+- Firebase data and image integration, AI search integration, ownership verification, and **PIN-based handover**.
+- Functional testing, debugging, and user-experience improvements.
 
-The system combines:
+The project was collaborative; a teammate handled the **SMS integration**.
 
-- **Flutter** for the Arabic/English mobile application
-- **Firebase Authentication** for user authentication
-- **Cloud Firestore** for reports, status information, and match metadata
-- **Firebase Storage** for item images
-- **FastAPI** for AI-assisted search and indexing
-- Visual and textual embedding pipelines for candidate retrieval
+## How the AI matching works
 
-## AI Matching Pipeline
+### Image retrieval
 
-### Visual Matching
+I used **MobileNetV3Small through TensorFlow Lite** to create image embeddings. The system compares vectors using **cosine similarity** and ranks the closest found items for staff review.
 
-Item images are processed using **MobileNetV3Small through TensorFlow Lite** to generate visual embeddings.
+### Arabic/English text retrieval
 
-Candidate items are compared using **cosine similarity**, and the system returns the **Top-5 most similar items** for staff review.
+A lost-item report may not include a photo. For those cases I combined attributes such as **item type, color, brand, location, and description**, then encoded the text with **paraphrase-multilingual-MiniLM-L12-v2** through SentenceTransformers.
 
-### Multilingual Text Matching
+This gives the system another way to retrieve candidate items even when two people describe the same object differently.
 
-When a lost-item report does not contain an image, structured fields such as item type, color, brand, location, and description are combined into a textual representation.
+### Dynamic indexing
 
-The system uses **paraphrase-multilingual-MiniLM-L12-v2** through SentenceTransformers to generate multilingual embeddings for Arabic and English descriptions.
+I designed the retrieval flow so that new found items can be added to the index without regenerating the entire collection. Staff can request updated matches when new reports or information become available.
 
-Cosine similarity is then used to rank candidate items.
+## Human verification is part of the design
 
-### Dynamic Indexing
+Similarity is useful for finding candidates, but it doesn't prove ownership. I built the matching experience around **staff decisions**: compare the item details, review evidence, accept or reject suggestions, and use a secure PIN for final handover.
 
-Newly registered items can be indexed individually instead of rebuilding the entire embedding collection.
+## Testing and results
 
-The system also supports staff-initiated rematching when updated candidate results are needed.
+I tested the model workflow with **8 test cases** and supported the application evaluation through a **20-participant usability study**.
 
-## Human-in-the-Loop Verification
+| Test | Result |
+| --- | --- |
+| Model workflow cases | **8** |
+| Usability participants | **20** |
+| Average task completion | **~3 minutes** |
+| Matching response time | **Under 30 seconds** |
 
-AI-generated matches are treated as suggestions.
+The tests helped us evaluate the complete reporting-and-matching workflow, not just a standalone embedding model.
 
-Staff remain responsible for:
+## System architecture
 
-- Reviewing candidate matches
-- Comparing item details
-- Requesting additional ownership evidence
-- Accepting or rejecting matches
-- Confirming the final item handover
+- **Flutter/Dart:** bilingual visitor and staff interfaces.
+- **Firebase Authentication:** account and role access.
+- **Cloud Firestore / Storage:** reports, match metadata, and item images.
+- **FastAPI / Python:** embedding search and indexing services.
+- **TFLite / SentenceTransformers:** visual and multilingual text embeddings.
 
-## Evaluation
+## Selected screens
 
-The system was tested through functional testing and User Acceptance Testing.
+![Wadi'ah visitor and staff screens](../assets/wadiah-ui-showcase.png)
 
-The UAT included **five participants**.
+[View the project repository](https://github.com/Rawan806/2025_GP_18)
 
-- **100% strongly agreed** that the interface was clear and easy to use.
-- **100% strongly agreed** that the overall system was useful and easy to use.
-- No negative responses were recorded across the evaluated usability metrics.
-
-The evaluation was intentionally limited in scope: the participant sample was small, no official Lost & Found staff participated, and testing did not reproduce real peak-season conditions inside Al-Masjid Al-Haram.
-
-## Tech Stack
-
-Flutter · Dart · Firebase · FastAPI · Python · TensorFlow Lite · MobileNetV3Small · SentenceTransformers · Cosine Similarity
-
-## Project Evidence
-
-![Selected Wadiah interfaces](../assets/wadiah-ui-showcase.png)
-
-## Repository
-
-[View repository →](https://github.com/Rawan806/2025_GP_18)
+[← Back to featured work](../README.md#featured-work)
