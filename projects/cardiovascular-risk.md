@@ -1,56 +1,55 @@
-# Early Cardiovascular Disease Classification
+# Early Cardiovascular Disease Classification — Applied Machine Learning
 
-## Overview
+[← Back to my portfolio](../README.md) · [Project repository](https://github.com/Rawan806/ML-early-risk-prediction)
 
-This project explored machine-learning approaches for early cardiovascular disease classification using a structured patient dataset containing approximately **70K records**.
+## What I wanted to investigate
 
-The goal was to build and compare multiple classification models while examining preprocessing, feature engineering, model selection, and evaluation.
+I used a structured dataset of approximately **70,000 patient records** to compare classical machine-learning methods for cardiovascular disease classification. My goal was to build a complete, reliable workflow—from data validation to feature engineering, hyperparameter tuning, and model evaluation.
 
-## My Work
+## 1. Data preparation
 
-The project included:
+Before modeling, I inspected the data for quality issues and worked through the preprocessing steps:
 
-- Data-quality inspection
-- Duplicate and invalid-value handling
-- Blood-pressure validation
-- Age conversion from days to years
-- BMI feature engineering
-- Feature scaling
-- Model comparison
-- Cross-validation
-- Hyperparameter tuning using GridSearchCV
+- Checked for **duplicates, invalid values, and outliers**, including unrealistic blood-pressure readings.
+- Converted **age from days to years** to make the feature easier to interpret.
+- Engineered **Body Mass Index (BMI)** from height and weight.
+- Prepared and scaled features where appropriate for the algorithm.
+- Created training and test datasets for consistent model comparisons.
 
-## Models Evaluated
+I spent time on these steps because unreliable clinical measurements can easily distort the model more than changing the classifier would.
 
-I compared:
+## 2. Training and comparing models
 
-- Logistic Regression
-- Support Vector Machine
-- Random Forest
+I evaluated three model families:
 
-The models were evaluated using metrics including accuracy, F1-score, and ROC-AUC.
+| Algorithm | Why I included it |
+| --- | --- |
+| **Logistic Regression** | A straightforward, interpretable classification baseline. |
+| **Support Vector Machine (SVM)** | To test a margin-based approach on the engineered features. |
+| **Random Forest** | To capture more complex feature interactions without requiring a linear relationship. |
 
-## Results
+I used **stratified cross-validation** and **GridSearchCV** to tune the candidates, then compared them using **accuracy, F1-score, and ROC-AUC**.
 
-The strongest final model was a tuned **Random Forest**.
+## 3. Results
 
-**Final performance:**
+The strongest final model was a **tuned Random Forest**.
 
-- Accuracy: **73.65%**
-- ROC-AUC: **0.8015**
+| Metric | Final result |
+| --- | ---: |
+| Accuracy | **73.65%** |
+| ROC-AUC | **0.8015** |
+| Dataset size | **~70K records** |
 
-The selected configuration used hyperparameter tuning and provided the strongest overall test performance among the evaluated classical machine-learning approaches.
+The ROC-AUC was particularly useful for understanding how well the model separated the classes across decision thresholds, rather than judging it only on one accuracy value.
 
-## Limitations
+## What I learned
 
-The project is an academic machine-learning study and should not be interpreted as a clinical diagnostic system.
+This project helped me build intuition for **data-quality checks, feature engineering, model selection, and evaluation trade-offs**. I learned more from comparing different approaches and checking how the metrics behaved than from training a single model in isolation.
 
-Performance would require external validation, broader clinical evaluation, and careful consideration of medical deployment requirements before any real-world use.
+## Tools
 
-## Tech Stack
+Python · Pandas · NumPy · scikit-learn · Stratified Cross-Validation · GridSearchCV · Matplotlib · Jupyter
 
-Python · Pandas · NumPy · scikit-learn · GridSearchCV · Matplotlib · Jupyter
+[View the project repository](https://github.com/Rawan806/ML-early-risk-prediction)
 
-## Repository
-
-[View repository →](https://github.com/Rawan806/ML-early-risk-prediction)
+[← Back to more projects](../README.md#more-projects)
