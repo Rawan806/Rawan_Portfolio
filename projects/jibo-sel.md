@@ -1,135 +1,114 @@
-# Jibo — Vision Feasibility, Group Awareness & Human–Robot Interaction
+# Jibo — Robot Vision & Human–Robot Interaction Research
 
 [← Back to my portfolio](../README.md)
 
 **KACST–MIT research collaboration · 2026**  
-**My contributions:** Independent vision demo · real-robot experiments · experimental design · behavioral measurement · session analysis
+**My work:** Vision feasibility demo · real-robot testing · behavioral measurement design · research protocols · session analysis
 
 ## The project
 
-During my internship at KACST, I worked on a research collaboration involving **Jibo**, a social robot used in classroom activities with children. The team was exploring how robot interactions relate to social behavior and collaboration during group puzzles.
+During my internship at KACST, I worked on a research collaboration involving **Jibo**, a social robot used in classroom group activities. My work brought together two things I was interested in exploring: **what Jibo could understand about the people around it**, and **how we could measure the interactions happening during the activities**.
 
-I ended up working on **two sides of the project**: the robot's vision capabilities and the methods we used to observe children's interactions. I took ownership of the work I describe below, from planning the tests and building the demo to writing the behavioral research materials and analyzing session observations.
+I built the vision feasibility demo, tested it on the physical robot, and developed the observation protocols and behavioral coding materials for my study group. Both parts of the work required turning fairly open-ended research questions into something we could test and document.
 
 ---
 
-## Part 1 — I built and presented a Jibo vision feasibility demo
+## 1. Building a vision feasibility demo on Jibo
 
-### The question I wanted to answer
+### Starting with the robot's existing capabilities
 
-In a classroom with several groups, each with its own Jibo, how could a robot **recognize which people belong to its group and avoid reacting to everyone else**?
+The technical question was straightforward: **how could Jibo focus on the children in its assigned group rather than respond to everyone in the classroom?**
 
-Before proposing another computer vision model, I wanted to know what Jibo could already do. A working built-in tracker would save us from building an unnecessary perception stack.
+Before bringing in an external computer vision model, I investigated what Jibo's own perception system could already provide. I explored its camera and **Local Perception Space (LPS)** interfaces, connected to the physical robot, and inspected the live data exposed by its services.
 
-### Exploring Jibo's actual perception system
+That gave me access to more than a camera feed: **face and motion detections, tracked entities, spatial estimates, and live perception updates**. I also explored how the media, perception, and robot-control services could fit together in a group-awareness workflow.
 
-I investigated the robot's camera and **Local Perception Space (LPS)** services, inspected the live output, and tested the behavior on the physical robot.
+### The demo and tests
 
-The interfaces exposed more than a camera feed: I could inspect **face detections, face tracks, motion tracks, predicted positions, range measurements, and entity IDs**. I also mapped how the LPS, media service, and robot-control interfaces could be used together for the group-awareness idea.
+I put together a working feasibility demo and tested the behaviors most relevant to group awareness:
 
-### The tests I ran
+| Test | What I investigated |
+| --- | --- |
+| **Live perception** | Camera output, face/motion detection, and how the perception data updated in real time. |
+| **Movement tracking** | Whether a tracked entity remained consistent as a person changed position. |
+| **Exit and re-entry** | How the tracker handled a person briefly leaving and returning to the camera view. |
+| **Two-person position swap** | Whether tracking followed the people as they moved, rather than simply following screen position. |
 
-| Experiment | What I tested | Result |
-| --- | --- | --- |
-| **Live perception** | Camera views and live LPS updates as the scene changed | Face/motion tracking updated at approximately **12–13 FPS** in my test. |
-| **One person, three positions** | Moved a person to different positions and checked the entity ID and distance | The same `entity_id` stayed with the person while the measured ranges changed **0.91 m → 1.08 m → 0.63 m**. |
-| **Short exit and re-entry** | Had the tracked person leave the view briefly, then return | The same ID appeared again in that test. |
-| **Two-person position swap** | Had two people swap sides in front of Jibo | The tracked IDs followed the **people**, not the original left/right screen positions. |
+These experiments helped me evaluate **short-term person tracking** as a starting point for group awareness and identify the next questions to test in a more crowded classroom setting.
 
-**The position-swap test was my favorite result.** It answered a practical question I needed to settle before moving forward: were those identifiers just attached to screen locations, or were they useful for tracking people as they moved? Seeing the IDs move with the people gave me a solid starting point.
+### Designing the next step
 
-Jibo's identity layer still displayed `UNKNOWN / NOT TRAINED`, so I separated **short-term entity tracking** from **recognizing a specific person's identity**. That distinction helped me decide what to test next instead of treating every vision problem as the same problem.
-
-### The group-awareness design I proposed
-
-I designed a simple first version around the robot's existing output:
+Based on the demo, I mapped out a lightweight approach that would use Jibo's existing perception data to assign people to a group and guide the robot's attention:
 
 ```text
 Jibo cameras + Local Perception Space
-                ↓
-     Face / person detections
-       entity_id + direction + range
-                ↓
-       Assign known group IDs
-                ↓
-         Person in MY_GROUP?
-           /           \
-         Yes            No
-          ↓              ↓
-     Attend/respond   Lower priority
+                 ↓
+     Tracked entities + spatial data
+                 ↓
+         Group assignment
+                 ↓
+        Attention priority
 ```
 
-The idea was to assign tracked entities to **MY_GROUP**, then use that membership to guide which people Jibo attends to. I also sketched a fallback using an external detector/tracker and a group whitelist if the built-in system turned out to be unreliable in crowded scenes.
+I also outlined an alternative using an external detector/tracker if the built-in capabilities needed reinforcement, along with follow-up tests for multiple people, occlusion, and group continuity.
 
-For the next round I planned to test **3–5 people, crossing paths, occlusions, group-ID persistence**, and later audio localization. I treated those as the next technical questions, building directly on the results I'd already verified.
+### Presenting the work
 
-### Presenting it to the researchers
-
-I built the demo and prepared the entire technical presentation myself, then presented it to the **lead researcher and the MIT team**. The response was extremely positive. They asked me to investigate additional ideas and expand the work, which was an exciting outcome for a project I'd taken from an open-ended question to a working, tested demo.
-
-My internship ended before I could start that next phase, but I completed the feasibility investigation, documented the experiments, and presented a concrete technical direction the team could build on.
+I prepared and presented the demo to the **lead researcher and the MIT team**, walking through the real-robot tests, what I learned from them, and the direction I recommended exploring next. The feedback was very encouraging, and the team asked me to investigate additional ideas. My internship ended before I could continue that next phase, but the feasibility demo and technical presentation were complete.
 
 ---
 
-## Part 2 — I designed the behavioral research tools
+## 2. Designing the behavioral research framework
 
-Alongside the vision work, I independently developed the **behavioral observation protocols, coding framework, and session analyses** for the classroom study. My goal was to make concepts like cooperation, inclusion, and social awareness observable and measurable instead of leaving them as vague impressions.
+The other side of my work focused on the **human–robot interaction (HRI)** study itself. We were looking at group activities involving Jibo, and I wanted a structured way to capture behavior that could otherwise be described too subjectively.
 
-### Designing the observation protocol
+### Observation protocols and experimental design
 
-I wrote the structured protocols for **Group A's pilot and two experimental sessions**, including session information, observer roles, timing, video evidence, WoZ prompt logs, and ways to record unexpected interventions or technical issues.
+I developed observation materials for the pilot and experimental sessions, covering **session setup, observer roles, timing, evidence collection, and procedures for recording technical or procedural deviations**.
 
-I also worked through a repeated **With-Jibo / Without-Jibo (ABAB)** study design, keeping the same groups and using standardized warm-ups and puzzle activities to make the conditions easier to compare. I developed the reasoning behind the design and documented the measurement rules that would be used throughout the sessions.
+I also worked on a repeated **With-Jibo / Without-Jibo** comparison design, including decisions about group consistency, standardized activities, and how to distinguish the effects of the activity from the effects of the robot's presence.
 
-### Building my behavioral coding framework
+### From broad concepts to measurable behavior
 
-I used the **CASEL SEL competencies** and relevant **SSIS-aligned constructs** to build a **researcher-developed group observation framework** with six indicators:
+Using **CASEL social-emotional learning competencies** and **SSIS-related behavioral constructs** as references, I created a study-specific coding framework with **six group-level behavioral indicators** and **three self-awareness event codes**.
 
-| Domain | Indicators I defined |
-| --- | --- |
-| **Social awareness** | Noticing peer needs and participation gaps; responding supportively to others |
-| **Relationship skills** | Turn-taking and inclusion; cooperation and sharing; collaborative communication and helping; handling disagreement and conflict |
+The framework included:
 
-I wrote **observable definitions and scoring anchors** for each indicator, using a **0–3 rating** and an **N/O (not observable)** option. I also developed **three separate self-awareness event codes** to capture explicit statements about children's own feelings, difficulties, or needs.
+- **Operational definitions** for behaviors such as cooperation, inclusion, communication, and responses to peers.
+- **Anchored 0–3 ratings** and an **N/O** option when a behavior could not be meaningfully observed.
+- Separate event coding for children's **explicit self-referential statements**, rather than guessing what they felt from appearance or gestures.
+- Guidance for making coding decisions consistently across recorded sessions.
 
-A big part of the work was defining the difference between **an observed action and an interpretation**. For example, being excited about Jibo wasn't automatically evidence of collaboration. That distinction shaped the indicators, scoring rules, and how I wrote my findings.
+What mattered to me was making the framework usable: someone reviewing a session should know **what to look for, what counts as evidence, and how to record it**.
 
-### Turning sessions into analyzable evidence
+### Session documentation and analysis
 
-I designed the process for linking **video/audio observations to Wizard-of-Oz (WoZ) logs**, including robot prompts, timing, and technical deviations. This was especially important when the robot responded but the children didn't, or when a teacher stepped in and changed the group's behavior.
+I wrote and revised the observation notes, organized the evidence, and developed a **cross-session descriptive analysis**. I also designed procedures for matching recorded observations with **Wizard-of-Oz (WoZ) logs and timestamps**, so robot prompts and other relevant events could be examined in context.
 
-For the pilot and two experiments, I recorded and revised the observation notes, then brought the patterns together into a **cross-session behavioral synthesis**. I examined how the groups shared materials, helped one another, divided work, reacted to Jibo, and stayed engaged with the puzzle.
+This involved identifying useful behavioral measures, documenting the conditions around each session, and checking data quality before interpreting patterns. The work brought together **research methodology, structured behavioral data, and analysis**—not just note-taking.
 
-**A pattern that stood out to me:** attention to the robot and attention to the task were not always the same thing. Some children were highly engaged with Jibo while participating less in the group puzzle; others collaborated effectively without responding much to his verbal prompts. I also documented how adult help, uneven participation, language, and recording limitations affected what we could see in each session.
-
-The result was a set of observation and coding materials that could support consistent review of the sessions rather than relying only on general impressions.
+**The team is preparing the research for publication, so I’m keeping detailed session findings and additional results confidential.**
 
 ---
 
 ## What I delivered
 
-**Robot vision and feasibility**
+**Robot vision**
+- A working **Jibo Vision Feasibility Demo**, tested on the physical robot.
+- A technical presentation covering the experiments, observations, and proposed group-awareness direction.
+- A follow-up testing plan for more complex tracking scenarios.
 
-- The complete **Jibo Vision Feasibility Demo**, built and presented by me.
-- Live tests of **face/motion tracking, entity-ID behavior, and spatial estimates** on the physical robot.
-- A **two-person position-swap experiment** and a proposed **group-awareness pipeline**.
-- A next-step testing plan for multi-person tracking and group persistence.
+**HRI research**
+- Observation protocols and experimental documentation.
+- A behavioral coding framework with **six group indicators**, **three self-awareness codes**, and scoring guidance.
+- Revised session notes, WoZ/evidence-alignment procedures, and a cross-session analysis.
 
-**Behavioral research and analysis**
+## Tools & methods
 
-- Observation protocols for the **pilot and two experimental sessions**.
-- A **six-indicator group behavior framework**, **three self-awareness event codes**, and detailed scoring anchors.
-- Procedures linking video evidence with **WoZ prompts and timestamps**.
-- Revised observation notes and a **cross-session behavioral synthesis** focused on collaboration, engagement, and contextual effects.
+**Robotics & vision:** Jibo LPS · Camera/Media Services · Face & Motion Tracking · Entity Tracking · Spatial Data · ROSbridge/MCP interfaces · Feasibility Testing  
+**Research & analysis:** Human–Robot Interaction · Experimental Design · CASEL-informed Measurement · Behavioral Coding · Observation Protocols · WoZ Log Alignment · Descriptive Analysis · Data Quality  
+**Communication:** Technical Demos · Research Presentations · Cross-disciplinary Collaboration
 
-## Tools & skills
-
-**Robotics and vision:** Jibo Local Perception Space (LPS) · Camera/Media Services · Face & Motion Tracking · `entity_id` · Spatial Measurements · Feasibility Testing · ROSbridge/MCP context
-
-**Research:** Human–Robot Interaction · Experimental Design · CASEL-informed Behavioral Measurement · Operational Definitions · Coding Rubrics · Structured Observation · WoZ Log Alignment · Behavioral Analysis
-
-**Communication:** Technical Demonstrations · Presenting Findings to KACST/MIT Researchers · Cross-disciplinary Problem Solving
-
-**What this project taught me:** I enjoy the moment when an ambiguous request becomes a specific, testable engineering problem. For Jibo, I got to do that on a real robot *and* build the research tools needed to study what happened in the classroom. Those two parts made the project especially memorable for me.
+This project gave me the chance to work on both sides of an HRI experiment: **testing a robot's capabilities firsthand and building the research tools needed to make sense of human interaction around it**.
 
 [← Back to featured work](../README.md#featured-work)
