@@ -1,53 +1,42 @@
-# RUH Flights Big Data Analytics
+# RUH Flights Big Data Analytics — Apache Spark / Scala
 
-## Overview
+[← Back to my portfolio](../README.md) · [Team repository](https://github.com/Rawan806/KKIA_BigData-Group4)
 
-This project applied **Apache Spark and Scala** to analyze more than **153K flight records** associated with Riyadh air traffic.
+## The project
 
-The project covered distributed preprocessing, exploratory analysis, advanced Spark SQL queries, and machine-learning workflows.
+We used **Apache Spark and Scala** to process and analyze **153,308 flight records** associated with Riyadh air traffic. Our team explored flight patterns and built a distributed data pipeline, from preprocessing and Spark SQL to machine-learning experiments.
 
-## My Contribution
+## My contribution
 
-I independently implemented the project's **Spark ML phase**, including:
+I **independently implemented the Spark ML phase**. I prepared the model features, constructed the ML pipeline, trained a **Random Forest classifier**, compared it with a baseline, and evaluated and interpreted the results.
 
-- Feature preparation
-- ML pipeline construction
-- Random Forest training
-- Baseline comparison
-- Model evaluation
-- Result interpretation
+I also contributed to data cleaning, outlier handling, and adjustments to earlier preprocessing stages so the ML phase worked with the project's data.
 
-I also contributed to:
+## Working with Spark
 
-- Data cleaning
-- Outlier handling
-- Refinement of earlier processing stages
-- Final analysis and project integration
+The larger team project involved:
 
-## Big Data Analysis
+- **RDDs and DataFrames** for distributed transformations.
+- **Spark SQL and window functions** for grouped and time-based analysis.
+- Exploration of flight volumes, peak periods, and airline/route patterns.
+- Cleaning and feature preparation for downstream ML.
 
-The broader project used:
+For my ML implementation, I focused on making the feature-processing and evaluation steps reproducible within Spark rather than exporting the data into a separate notebook-based workflow.
 
-- Spark RDDs
-- Spark DataFrames
-- Spark SQL
-- Window functions
-- Traffic and peak-period analysis
-- Airline and destination analysis
+## Model results
 
-## Machine Learning
+| Metric | Result |
+| --- | ---: |
+| Flight records | **153,308** |
+| Random Forest F1-score | **0.9241** |
+| ROC-AUC | **0.9578** |
 
-A Random Forest classifier was implemented using Spark ML.
+The most useful part of this project for me was connecting the **distributed data engineering work** to a complete **Spark ML classification pipeline**.
 
-The final revised experiment achieved approximately:
+## Tools
 
-- **92.35% test accuracy**
-- **0.958 ROC-AUC**
+Apache Spark · Scala · Spark SQL · Spark ML · RDDs · DataFrames · Random Forest
 
-## Tech Stack
+[View the team repository](https://github.com/Rawan806/KKIA_BigData-Group4)
 
-Apache Spark · Scala · Spark SQL · RDDs · Spark MLlib · Random Forest
-
-## Repository
-
-[View repository →](https://github.com/Rawan806/KKIA_BigData-Group4)
+[← Back to more projects](../README.md#more-projects)
