@@ -1,57 +1,47 @@
-# Emotion-Aware Humor Classification
+# Emotion-Aware Humor Classification — NLP Experiment
 
-## Overview
+[← Back to my portfolio](../README.md)
 
-This project investigated whether weak emotion information could provide additional predictive signal for humor classification.
+## The question
 
-The modeling experiments used a balanced dataset of **200,000 samples**, containing 100K humor and 100K non-humor examples.
+**Can weak emotion labels improve humor classification beyond text features alone?**
 
-## My Contribution
+That was the question I explored in this NLP project. I worked on the **downstream modeling and evaluation** using a balanced dataset of **200,000 examples**: 100K humor and 100K non-humor samples.
 
-My work focused on the downstream machine-learning and evaluation stage.
+## My experiments
 
-I built and compared:
+I compared two input setups:
 
-- Logistic Regression
-- Multinomial Naive Bayes
-- Linear SVM
+1. **Text-only:** TF-IDF text features.
+2. **Text + emotion:** TF-IDF combined with one-hot encoded weak-emotion features.
 
-Two feature configurations were evaluated:
+I trained and evaluated **Logistic Regression**, **Multinomial Naive Bayes**, and **Linear SVM** under both configurations.
 
-1. TF-IDF text features only
-2. TF-IDF text features combined with one-hot encoded weak-emotion labels
+| Experimental setup | Size |
+| --- | ---: |
+| Training set | **160,000** |
+| Test set | **40,000** |
 
-## Experimental Setup
+I used **accuracy, macro-F1, classification reports, and confusion matrices** to compare the results and understand whether emotion features made a real difference.
 
-The dataset was split into:
+## What worked best
 
-- **160K training samples**
-- **40K test samples**
+| Metric | Best result |
+| --- | --- |
+| Model | **Linear SVM + TF-IDF + weak-emotion features** |
+| Accuracy | **94.95%** |
+| Macro-F1 | **94.95%** |
 
-Performance was evaluated using:
+The most interesting result was the improvement in the Linear SVM experiment—from roughly **92.85% with text-only features to 94.95% with emotion features**. It gave me a useful example of how auxiliary features can improve a strong baseline, even when the labels come from a weak-labeling approach.
 
-- Accuracy
-- Macro-F1
-- Classification reports
-- Confusion matrices
+## What I took from it
 
-## Results
+I liked that this was an **ablation-style comparison**, not just a race to find the classifier with the highest score. By holding the model family constant and changing the features, I could study whether the added signal was worth using.
 
-The strongest configuration was:
-
-**Linear SVM + Text + Weak Emotion**
-
-- Accuracy: **94.95%**
-- Macro-F1: **94.95%**
-
-The weak-emotion signal produced a particularly noticeable improvement for Linear SVM, increasing performance from approximately **92.85% to 94.95%**.
-
-This suggests that even noisy auxiliary emotion information can provide useful signal when combined with strong text representations.
-
-## Tech Stack
+## Tools
 
 Python · scikit-learn · TF-IDF · Linear SVM · Logistic Regression · Multinomial Naive Bayes · Pandas · Jupyter
 
-## Repository
+*The source repository is private.*
 
-Source repository is currently private.
+[← Back to more projects](../README.md#more-projects)
