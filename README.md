@@ -2,122 +2,116 @@
 
 # Rawan Alqahtani
 
-### Information Technology Graduate · AI & Data Science Track
+**Data Science & AI · Applied Machine Learning · NLP · Computer Vision**
 
-Applied AI · Machine Learning · NLP · Computer Vision · Data Science · Research
+Information Technology graduate, King Saud University · Riyadh, Saudi Arabia
 
-<a href="https://github.com/Rawan806">
-  <img src="https://img.shields.io/badge/GitHub-Rawan806-181717?logo=github" alt="GitHub">
-</a>
-<a href="https://www.linkedin.com/in/rawan-alqahtani-6901b02a7/">
-  <img src="https://img.shields.io/badge/LinkedIn-Rawan%20Alqahtani-0A66C2?logo=linkedin" alt="LinkedIn">
-</a>
-<a href="mailto:rawanalq88@gmail.com">
-  <img src="https://img.shields.io/badge/Email-Contact-EA4335?logo=gmail" alt="Email">
-</a>
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rawan-alqahtani-6901b02a7/)
+[![GitHub](https://img.shields.io/badge/GitHub-Rawan806-181717?logo=github&logoColor=white)](https://github.com/Rawan806)
+[![Email](https://img.shields.io/badge/Email-Contact-334155?logo=gmail&logoColor=white)](mailto:rawanalq88@gmail.com)
+[![Resume](https://img.shields.io/badge/Resume-View_PDF-0F766E)](assets/Rawan_Alqahtani_CV.pdf)
+
+*I like taking a problem from a rough idea to a working system, then testing whether it actually does what I intended.*
+
+[Featured work](#featured-work) · [More projects](#more-projects) · [Experience](#experience) · [Skills](#technical-skills) · [Resume](#resume)
 
 </div>
 
-## About
+---
 
-I am an Information Technology graduate from King Saud University with an **AI & Data Science track** and hands-on experience across applied AI, machine learning, NLP, computer vision, data curation, and end-to-end system development.
+## About me
 
-At **King Abdulaziz City for Science and Technology (KACST)**, I have worked on a bilingual AI-assisted food-safety system, curated and processed large product datasets, collaborated on satellite-image annotation for AI development, and contributed to an ongoing **KACST–MIT social robotics study** focused on children's social and emotional learning.
+I'm an **Information Technology graduate specializing in Data Science & AI**. I work across applied machine learning, NLP, computer vision, and backend development. What interests me most is the part where a model becomes useful: preparing real data, choosing the right approach, evaluating results, and connecting everything into an application or research workflow.
 
-I am interested in full-time opportunities in **AI/ML, Data Science, and applied research**, especially roles that combine model development with real-world systems and careful evaluation.
+During my internship at **King Abdulaziz City for Science and Technology (KACST)**, I built **SafeBite**, an end-to-end bilingual food-label screening system combining OCR, ingredient rules, a fine-tuned language model, and FastAPI. I also worked on the **KACST–MIT Jibo robotics study**, where I independently developed and presented a vision feasibility demo on the physical robot and created behavioral research instruments and analyses.
 
-## Featured Work
+My university projects gave me a different kind of depth: multimodal retrieval for **Wadi'ah**, distributed ML with **Apache Spark**, and NLP and classification experiments with careful model comparisons.
 
-| Project | Focus | Highlights | Access |
-| --- | --- | --- | --- |
-| **[SafeBite](projects/safebite.md)** | Applied AI · OCR · LLM · Mobile/Backend | Hybrid rule-first screening pipeline, bilingual OCR, barcode lookup, conservative 3-state decisions, 22K+ product records | Private Repository |
-| **[Wadi'ah](projects/wadiah.md)** | Computer Vision · Semantic Search · Full-Stack AI | MobileNetV3Small/TFLite visual retrieval, multilingual MiniLM matching, Top-5 candidates, dynamic indexing, human-in-the-loop verification | [Repository](https://github.com/Rawan806/2025_GP_18) |
-| **[Jibo Social Robotics Study](projects/jibo-sel.md)** | HRI · SEL · Research Methodology | Ongoing structured behavioral measurement work for robot-supported child collaboration | In progress |
-| **[Cardiovascular Disease Classification](projects/cardiovascular-risk.md)** | Machine Learning · Tabular Data | LR/SVM/RF comparison, GridSearchCV, cross-validation, final ROC-AUC 0.8015 | [Repository](https://github.com/Rawan806/ML-early-risk-prediction) |
-| **[RUH Flights Big Data Analytics](projects/kkia-big-data.md)** | Big Data · Spark · Scala | 153K+ flight records, distributed analytics, Spark ML classification, data cleaning and outlier handling | [Repository](https://github.com/Rawan806/KKIA_BigData-Group4) |
-| **[Saudi PDPL Legal Text Analytics](projects/pdpl-legal-text-analytics.md)** | Arabic NLP · EDA · Text Mining | Analysis of 43 legal articles, TF-IDF, comparative EDA, LLM prompting experiments | [Repository](https://github.com/Layantt/Data-Science-Project) |
-| **[Emotion-Aware Humor Classification](projects/emotion-humor.md)** | NLP · Weak Supervision · ML | 200K samples; text-only vs weak-emotion features; best SVM reached 94.95% accuracy & macro-F1 | Private repository |
+## Featured work
 
-## Professional Experience
+### 01 · SafeBite — Bilingual AI Food-Label Screening
 
-### AI & Software Development Intern · KACST
-**Jun 2026 – Present**
+**Applied NLP · Model Fine-tuning · OCR · FastAPI · Flutter**
 
-- Own end-to-end development work on **SafeBite**, integrating mobile, backend, OCR, product lookup, deterministic rules, and selective LLM reasoning.
-- Curated and processed **22K+ SFDA barcode records** for product lookup and enrichment workflows.
-- Collaborated closely with the AI team to annotate and quality-check **200+ satellite images**, aligning on labeling guidelines and resolving ambiguous cases to maintain dataset consistency.
-- Collaborate with researchers on an ongoing **KACST–MIT Jibo social robotics study**, conducting SEL literature review and developing structured behavioral measurement methods.
+I built SafeBite during my KACST internship to help children with celiac disease and their families understand packaged-food ingredients. The app combines barcode lookup and OCR with a **rule-first, fine-tuned mDeBERTa pipeline** and a **selective Gemini fallback**.
 
-## Selected Project Evidence
+- Cleaned and audited **22,502 SFDA product records** and prepared **20,656 unique normalized ingredient texts**.
+- Curated **583 reviewed examples** and fine-tuned mDeBERTa.
+- Achieved **0.693 macro-F1** and **91.4% unsafe-class recall** on the **88-example held-out pilot test**.
+- Connected the screening flow to the mobile app through a **FastAPI backend**, returning **Safe, Unsafe, or Needs Verification** with product alternatives when relevant.
 
-### SafeBite
-A bilingual AI-assisted food-label screening prototype for children with celiac disease. The system prioritizes structured product lookup and deterministic safety rules, uses OCR when product data is unavailable, and invokes an LLM only for unresolved readable evidence.
+[Read my SafeBite case study](projects/safebite.md) · [Code](https://github.com/Rawan806/safebite)
 
-**Stack:** Flutter · Firebase · FastAPI · Google Cloud Vision · ML Kit · Gemini · Python
+### 02 · Wadi'ah — Multimodal Lost & Found
 
-[View repository →](https://github.com/Rawan806/safebite) · [Read the SafeBite case study →](projects/safebite.md)
+**Computer Vision · Multilingual Embeddings · Flutter/Firebase · Human-in-the-loop AI**
 
-### Wadi'ah
-Graduation project designed for the lost-and-found workflow at **Al-Masjid Al-Haram**. The system combines bilingual mobile workflows, AI-assisted multimodal retrieval, staff verification, ownership evidence review, and secure PIN-based handover.
+I led much of the development of Wadi'ah, a bilingual lost-and-found application designed for **Al-Masjid Al-Haram**. It retrieves the **Top 5 image or text matches**, then lets staff verify ownership before handing over an item.
 
-**My contribution:** Led development across most of the end-to-end system, including the Flutter/Firebase application, FastAPI integration, multimodal retrieval pipeline, dynamic indexing, staff-side workflows, testing, and system refinement. SMS integration was handled by a teammate.
-
-**AI pipeline:** MobileNetV3Small/TFLite visual embeddings and multilingual MiniLM text embeddings with cosine similarity, Top-5 candidate retrieval, dynamic indexing, staff-initiated rematching, and human-in-the-loop ownership confirmation.
+- Built image-based retrieval using **MobileNetV3Small / TensorFlow Lite** and cosine similarity.
+- Implemented Arabic/English text matching with **multilingual MiniLM embeddings**.
+- Integrated dynamic indexing, staff rematching, report tracking, and ownership-verification workflows.
+- Tested the model workflow with **8 cases** and the application with **20 usability participants**; average task completion was around **3 minutes** with matching responses under **30 seconds** in the reported tests.
 
 <p align="center">
-  <img src="assets/wadiah-ui-showcase.png" alt="Selected Wadi'ah visitor and staff mobile interfaces" width="100%">
+  <img src="assets/wadiah-ui-showcase.png" alt="Wadi'ah mobile application screens" width="95%">
 </p>
 
-<p align="center"><em>Selected Wadi'ah interfaces showing staff report management, found-item reporting, visitor report tracking, secure pickup PIN generation, and AI-assisted rematching.</em></p>
+[Read my Wadi'ah case study](projects/wadiah.md) · [Code](https://github.com/Rawan806/2025_GP_18)
 
-**Evaluation:** Functional testing and UAT were conducted with five participants; 100% strongly agreed that the interface was clear and easy to use, and 100% strongly agreed on overall usefulness and ease of use.
+### 03 · Jibo — Vision Feasibility & Human–Robot Interaction | KACST–MIT
 
-[View repository →](https://github.com/Rawan806/2025_GP_18) · [Read case study →](projects/wadiah.md)
+**Robot Perception · Computer Vision · Experimental Design · Behavioral Analysis**
 
-### Cardiovascular Disease Classification
-End-to-end machine learning workflow on a cardiovascular disease dataset with preprocessing, BMI feature engineering, scaling, hyperparameter tuning, and model comparison.
+This was one of the most interesting parts of my internship because I got to work on **both the robotics and research sides of the same problem**.
 
-**Best final model:** Tuned Random Forest · **73.65% accuracy · 0.8015 ROC-AUC**
+I **built, tested, and presented a vision feasibility demo on the actual Jibo robot entirely on my own**. I investigated its live perception services, measured roughly **12–13 FPS**, tested person tracking across positions and a **two-person position swap**, and designed a group-awareness approach for a classroom with multiple robots.
 
-[View repository →](https://github.com/Rawan806/ML-early-risk-prediction) · [Read case study →](projects/cardiovascular-risk.md)
+I also **independently authored the study's behavioral observation and coding materials**: structured session protocols, **six group-level indicators**, **three self-awareness codes**, scoring rubrics, video/Wizard-of-Oz log alignment, and cross-session analysis of a pilot and two experimental sessions.
 
-### RUH Flights Big Data Analytics
-Big Data project built with **Apache Spark and Scala** on **153K+ flight records**, covering distributed preprocessing, RDD analytics, Spark SQL, and machine learning.
+I presented my vision demo to the lead researcher and MIT collaborators. They were enthusiastic about the work and asked me to investigate additional directions; my internship ended before that next phase.
 
-**My contribution:** Independently implemented the Spark ML phase, including feature preparation, Random Forest training, baseline comparison, model evaluation, and interpretation. Also contributed to data cleaning, outlier handling, and refinement of earlier processing stages.
+[Read my Jibo vision & HRI case study](projects/jibo-sel.md)
 
-[View repository →](https://github.com/Rawan806/KKIA_BigData-Group4) · [Read case study →](projects/kkia-big-data.md)
+## More projects
 
-### Saudi PDPL Legal Text Analytics
-Team data-science project analyzing Saudi Arabia's Personal Data Protection Law. The project collected **43 legal articles** and applied Arabic text preprocessing, EDA, TF-IDF, frequency analysis, and LLM-based Q&A experiments.
+| Project | What I did | Details |
+| --- | --- | --- |
+| **RUH Flights Big Data Analytics** | Built the **Spark ML** stage for **153,308 flight records**; Random Forest **F1 0.9241**, **ROC-AUC 0.9578** | [Case study](projects/kkia-big-data.md) · [Code](https://github.com/Rawan806/KKIA_BigData-Group4) |
+| **Emotion-Aware Humor Classification** | Compared text-only and weak-emotion features on **200K samples**; best Linear SVM **94.95% accuracy and macro-F1** | [Case study](projects/emotion-humor.md) |
+| **Saudi PDPL Legal Text Analytics** | Analyzed **43 articles** and compared Gemini prompting strategies; zero-shot achieved **92.7%** in the project evaluation | [Case study](projects/pdpl-legal-text-analytics.md) · [Code](https://github.com/Layantt/Data-Science-Project) |
+| **Early Cardiovascular Disease Classification** | Engineered features on **~70K records**, compared three algorithms, and tuned Random Forest to **0.8015 ROC-AUC** | [Case study](projects/cardiovascular-risk.md) · [Code](https://github.com/Rawan806/ML-early-risk-prediction) |
 
-**My contribution:** Exploratory data analysis, comparative analysis, interpretation and communication of results, and development of Gemini-based Q&A generation experiments comparing zero-shot, one-shot, and few-shot prompting for Arabic legal text understanding.
+## Experience
 
-[View team repository →](https://github.com/Layantt/Data-Science-Project) · [Read case study →](projects/pdpl-legal-text-analytics.md)
+**AI & Software Development Intern — King Abdulaziz City for Science and Technology (KACST)**  
+*June–November 2026*
 
-### Emotion-Aware Humor Classification
-My modeling work tested whether **weak emotion labels add useful signal to humor classification**. On a balanced **200,000-sample** dataset, I compared TF-IDF text-only baselines against text + one-hot weak-emotion features using Logistic Regression, Multinomial Naive Bayes, and Linear SVM.
+My work covered three very different kinds of problems:
 
-**Best result:** Linear SVM + weak emotion · **94.95% accuracy · 94.95% macro-F1**
+- **Applied AI development:** Owned SafeBite end to end, including the Flutter application, SFDA data preparation, OCR, model fine-tuning, inference routing, and FastAPI integration.
+- **Robotics and research:** Independently developed a Jibo vision feasibility demo and created behavioral observation and analysis materials for the KACST–MIT HRI study. I also worked with the team on robot interaction workflows involving ROSbridge/MCP and Wizard-of-Oz tools.
+- **Dataset quality:** Annotated and quality-checked **200+ satellite images** with the AI team, resolving ambiguous labels and aligning annotations with the dataset guidelines.
 
-[Read case study →](projects/emotion-humor.md)
+## Technical skills
 
-## Technical Skills
-
-| Area | Technologies |
+| Area | Tools and methods |
 | --- | --- |
-| **Programming** | Python, SQL, Java, JavaScript, Scala |
-| **AI & Data** | Machine Learning, Deep Learning, NLP, Computer Vision, scikit-learn, TensorFlow, Pandas, NumPy, LLM workflows |
-| **Analytics & Big Data** | EDA, Data Cleaning, Feature Engineering, Model Evaluation, TF-IDF, Apache Spark, Excel, Power BI |
-| **Development** | FastAPI, Flutter, Firebase, REST APIs |
-| **Tools** | Git, GitHub, Jupyter, Google Colab, VS Code, Linux / Ubuntu |
+| **Machine learning & AI** | scikit-learn · TensorFlow / TensorFlow Lite · mDeBERTa fine-tuning · NLP · computer vision · embeddings and retrieval · OCR · LLM/VLM workflows · evaluation |
+| **Programming & data** | Python · SQL (Oracle, MySQL) · Scala · Java · Pandas · NumPy · Apache Spark / Spark SQL |
+| **Data analysis** | Data cleaning and validation · EDA · feature engineering · annotation · visualization · Excel · Power BI |
+| **Engineering** | FastAPI · Flask · REST APIs · Flutter · Firebase · Git/GitHub · Jupyter · Google Colab · Linux (Ubuntu) |
+
+## Professional development
+
+- **Cloud Machine Learning Engineering & MLOps** — Duke University, October 2026
+- **Machine Learning in Production** — DeepLearning.AI *(in progress)*
+- **Data-Driven Strategic Insights with AI** — SDAIA ICAN, Microsoft Fabric workshop, March 2026
 
 ## Resume
 
-[View / download my resume](assets/RawanAlqahtani_CV.pdf)
+[**View my current CV (PDF)**](assets/Rawan_Alqahtani_CV.pdf)
 
 ## Contact
 
-- **GitHub:** [Rawan806](https://github.com/Rawan806)
-- **LinkedIn:** [Rawan Alqahtani](https://www.linkedin.com/in/rawan-alqahtani-6901b02a7/)
-- **Email:** [rawanalq88@gmail.com](mailto:rawanalq88@gmail.com)
+[LinkedIn](https://www.linkedin.com/in/rawan-alqahtani-6901b02a7/) · [GitHub](https://github.com/Rawan806) · [Email](mailto:rawanalq88@gmail.com)
